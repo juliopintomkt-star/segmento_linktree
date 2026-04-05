@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segmento Marketing Advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cinza-escuro: #1a2a3d;
+    --cinza-medio: #3d5068;
+    --cinza-claro: #d6e4f0;
+    --cinza-fundo: #edf3f8;
+    --cinza-secao: #dce8f2;
+    --acento: #2e6da4;
+    --acento-claro: #7ab8d9;
+    --branco: #f4f8fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cinza-fundo);
+    color: var(--cinza-escuro);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(240, 236, 231, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(42,42,42,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cinza-escuro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acento);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--acento);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.7; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 3rem;
+  }
+
+  .hero-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: var(--acento);
+  }
+
+  .hero-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    color: var(--cinza-escuro);
+    margin-bottom: 2rem;
+  }
+
+  .hero-titulo em {
+    font-style: italic;
+    color: var(--acento);
+  }
+
+  .hero-subtitulo {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-subtitulo strong {
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--branco);
+    text-decoration: none;
+    padding: 1rem 2.2rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+    align-self: flex-start;
+  }
+
+  .hero-btn:hover {
+    background: var(--acento-claro);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    background: var(--cinza-escuro);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'S';
+    position: absolute;
+    top: -0.1em;
+    right: -0.05em;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .stat-item {
+    border-left: 2px solid var(--acento);
+    padding-left: 1.5rem;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.25s; }
+  .stat-item:nth-child(3) { animation-delay: 0.4s; }
+
+  .stat-numero {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--branco);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-descricao {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(250,248,245,0.6);
+    letter-spacing: 0.03em;
+  }
+
+  /* PROPOSTA */
+  .proposta {
+    background: var(--branco);
+    padding: 7rem 3rem;
+  }
+
+  .proposta-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .secao-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .secao-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: var(--acento);
+  }
+
+  .secao-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    color: var(--cinza-escuro);
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+
+  .secao-intro {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.8;
+    max-width: 620px;
+    margin-bottom: 5rem;
+  }
+
+  .secao-intro strong {
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+
+  .pilares {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pilar {
+    background: var(--cinza-secao);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .pilar:hover {
+    background: var(--cinza-claro);
+  }
+
+  .pilar-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: rgba(42,42,42,0.08);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .pilar-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--cinza-escuro);
+    margin-bottom: 1rem;
+  }
+
+  .pilar-texto {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.75;
+  }
+
+  .pilar-texto strong {
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+
+  /* COMO TRABALHAMOS */
+  .processo {
+    background: var(--cinza-fundo);
+    padding: 7rem 3rem;
+  }
+
+  .processo-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .processo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .processo-texto {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.85;
+    margin-bottom: 2rem;
+  }
+
+  .processo-texto strong {
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+
+  .passos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .passo {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(42,42,42,0.1);
+    align-items: start;
+  }
+
+  .passo:last-child { border-bottom: none; }
+
+  .passo-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--acento);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .passo-titulo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .passo-descricao {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.65;
+  }
+
+  /* PARA QUEM */
+  .para-quem {
+    background: var(--cinza-escuro);
+    padding: 7rem 3rem;
+    color: var(--branco);
+  }
+
+  .para-quem-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .para-quem .secao-label {
+    color: var(--acento-claro);
+  }
+
+  .para-quem .secao-label::before {
+    background: var(--acento-claro);
+  }
+
+  .para-quem .secao-titulo {
+    color: var(--branco);
+  }
+
+  .para-quem .secao-intro {
+    color: rgba(250,248,245,0.65);
+    margin-bottom: 4rem;
+  }
+
+  .para-quem .secao-intro strong {
+    color: var(--branco);
+  }
+
+  .perfis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .perfil {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem 1.75rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .perfil:hover {
+    border-color: var(--acento);
+    background: rgba(184,92,56,0.06);
+  }
+
+  .perfil-icone {
+    width: 36px;
+    height: 2px;
+    background: var(--acento);
+    margin-bottom: 1.5rem;
+  }
+
+  .perfil-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--branco);
+    margin-bottom: 0.75rem;
+  }
+
+  .perfil-texto {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(250,248,245,0.6);
+    line-height: 1.7;
+  }
+
+  /* DIFERENCIADORES */
+  .dif {
+    background: var(--branco);
+    padding: 7rem 3rem;
+  }
+
+  .dif-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .dif-lista {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .dif-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(42,42,42,0.1);
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .dif-item:last-child { border-bottom: none; }
+
+  .dif-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--cinza-escuro);
+    padding-top: 2px;
+  }
+
+  .dif-texto {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--cinza-medio);
+    line-height: 1.8;
+  }
+
+  .dif-texto strong {
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: var(--acento);
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+
+  .cta-final-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--branco);
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .cta-final-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(250,248,245,0.8);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-final-btn {
+    display: inline-block;
+    background: var(--branco);
+    color: var(--acento);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .cta-final-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--cinza-escuro);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(250,248,245,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ANIMAÇÕES */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-tag, .hero-titulo, .hero-subtitulo, .hero-btn {
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.05s; }
+  .hero-titulo { animation-delay: 0.15s; }
+  .hero-subtitulo { animation-delay: 0.28s; }
+  .hero-btn { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .hero-right { padding: 3rem 1.5rem; min-height: 320px; }
+    .pilares { grid-template-columns: 1fr; gap: 2px; }
+    .processo-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .perfis { grid-template-columns: 1fr; }
+    .dif-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .proposta, .processo, .para-quem, .dif { padding: 4rem 1.5rem; }
+    .cta-final { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><img src="/mnt/user-data/uploads/IMG_3849.jpeg" alt="Segmento Marketing Advisor"></div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Consultora de Marketing</p>
+    <h1 class="hero-titulo">
+      Marketing que<br>
+      <em>funciona</em> para<br>
+      o teu negócio.
+    </h1>
+    <p class="hero-subtitulo">
+      Não és uma grande empresa. Não precisas de agir como uma.<br><br>
+      A Segmento Marketing Advisor trabalha com <strong>micro e pequenas empresas</strong> que querem crescer de forma estruturada, sem desperdício de orçamento nem de tempo.
+    </p>
+    <a href="#proposta" class="hero-btn">Conhecer a abordagem</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="stat-item">
+        <div class="stat-numero">Plano</div>
+        <div class="stat-descricao">completo, do diagnóstico à execução</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-numero">Métricas</div>
+        <div class="stat-descricao">reais, com acompanhamento contínuo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-numero">Resultados</div>
+        <div class="stat-descricao">mensuráveis, proporcionais ao negócio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSTA DE VALOR -->
+<section class="proposta" id="proposta">
+  <div class="proposta-inner">
+    <p class="secao-label">O que fazemos</p>
+    <h2 class="secao-titulo">Marketing não é um custo. É a ferramenta que faz o negócio crescer.</h2>
+    <p class="secao-intro">
+      A maioria das microempresas opera sem plano, sem métricas e sem estratégia definida. Não por falta de vontade, mas por falta de tempo, estrutura e acesso ao conhecimento certo. <strong>É exatamente esse espaço que a Segmento Marketing Advisor ocupa.</strong>
+    </p>
+
+    <div class="pilares">
+      <div class="pilar">
+        <div class="pilar-num">01</div>
+        <h3 class="pilar-titulo">Diagnóstico e Estratégia</h3>
+        <p class="pilar-texto">
+          Começamos por entender o negócio, o mercado e os clientes. A partir daí, definimos <strong>objetivos realistas, segmentação clara e posicionamento diferenciador</strong> — sem pressupostos, sem atalhos.
+        </p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">02</div>
+        <h3 class="pilar-titulo">Plano e Execução</h3>
+        <p class="pilar-texto">
+          Estruturamos um plano de marketing completo — <strong>táticas, calendarização, orçamento e canais</strong> — e acompanhamos a implementação com parceiros especializados em CRM, redes sociais, conteúdo e crescimento digital.
+        </p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">03</div>
+        <h3 class="pilar-titulo">Métricas e Ajuste</h3>
+        <p class="pilar-texto">
+          O trabalho não termina na entrega do plano. Acompanhamos os KPIs definidos, interpretamos os dados e <strong>ajustamos a abordagem</strong> sempre que necessário — incluindo planos de contingência.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO TRABALHAMOS -->
+<section class="processo" id="como">
+  <div class="processo-inner">
+    <p class="secao-label">Como trabalhamos</p>
+    <h2 class="secao-titulo">Uma metodologia clara, do início ao fim.</h2>
+
+    <div class="processo-grid">
+      <div>
+        <p class="processo-texto">
+          Cada projeto começa com uma conversa honesta sobre o negócio — o que está a funcionar, o que não está, e para onde se quer ir. <strong>Nunca partimos de pressupostos.</strong>
+        </p>
+        <p class="processo-texto">
+          A partir daí, construímos um plano proporcionado à realidade do cliente: orçamento, capacidade operacional e objetivos concretos. Sem ambição inflacionada. Sem promessas vazias.
+        </p>
+        <p class="processo-texto">
+          Trabalhamos com uma rede de <strong>parceiros especializados</strong> — CRM, redes sociais, criação de conteúdo, SEO, publicidade digital — que são ativados conforme as necessidades de cada projeto.
+        </p>
+      </div>
+
+      <div class="passos">
+        <div class="passo">
+          <div class="passo-num">1</div>
+          <div>
+            <div class="passo-titulo">Diagnóstico</div>
+            <div class="passo-descricao">Análise do negócio, mercado, concorrência e clientes. Identificação de oportunidades e pontos críticos.</div>
+          </div>
+        </div>
+        <div class="passo">
+          <div class="passo-num">2</div>
+          <div>
+            <div class="passo-titulo">Estratégia</div>
+            <div class="passo-descricao">Definição de objetivos, segmentação, posicionamento e abordagem aos canais mais relevantes.</div>
+          </div>
+        </div>
+        <div class="passo">
+          <div class="passo-num">3</div>
+          <div>
+            <div class="passo-titulo">Plano de Ação</div>
+            <div class="passo-descricao">Táticas, calendário, orçamento e KPIs definidos com clareza e exequibilidade.</div>
+          </div>
+        </div>
+        <div class="passo">
+          <div class="passo-num">4</div>
+          <div>
+            <div class="passo-titulo">Acompanhamento</div>
+            <div class="passo-descricao">Monitorização contínua dos resultados e ajuste da estratégia com base em dados reais.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="para-quem" id="para-quem">
+  <div class="para-quem-inner">
+    <p class="secao-label">Para quem</p>
+    <h2 class="secao-titulo">Feito para negócios reais, com recursos reais.</h2>
+    <p class="secao-intro">
+      Não trabalhamos com todos. Trabalhamos com quem quer <strong>crescer de forma estruturada</strong> e está disposto a comprometer-se com o processo.
+    </p>
+
+    <div class="perfis">
+      <div class="perfil">
+        <div class="perfil-icone"></div>
+        <h3 class="perfil-titulo">O negócio com história mas sem plano</h3>
+        <p class="perfil-texto">Anos de atividade, clientes fiéis, mas sem estratégia definida. Cresce por inércia e quer passar a crescer com intenção.</p>
+      </div>
+      <div class="perfil">
+        <div class="perfil-icone"></div>
+        <h3 class="perfil-titulo">O fundador que faz tudo</h3>
+        <p class="perfil-texto">Opera sozinho ou com uma equipa pequena. Sabe que precisa de marketing mas não tem tempo para o estruturar. Precisa de alguém que o faça por si.</p>
+      </div>
+      <div class="perfil">
+        <div class="perfil-icone"></div>
+        <h3 class="perfil-titulo">O negócio que quer atrair novos clientes</h3>
+        <p class="perfil-texto">A base de clientes existente está consolidada. O desafio é crescer para novos segmentos sem perder a identidade que construiu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIADORES -->
+<section class="dif" id="diferenciadores">
+  <div class="dif-inner">
+    <p class="secao-label">Porque a Segmento Marketing Advisor</p>
+    <h2 class="secao-titulo">O que nos distingue das agências tradicionais.</h2>
+
+    <div class="dif-lista">
+      <div class="dif-item">
+        <h3 class="dif-titulo">Plano completo, não ações isoladas</h3>
+        <p class="dif-texto">Não vendemos publicações nas redes sociais, campanhas pontuais ou identidades visuais desligadas da estratégia. Entregamos um <strong>plano de marketing estruturado</strong>, do diagnóstico à execução, com todos os elementos alinhados entre si.</p>
+      </div>
+      <div class="dif-item">
+        <h3 class="dif-titulo">Calibrado para a tua realidade</h3>
+        <p class="dif-texto">Os objetivos, o orçamento e o ritmo de execução são definidos com base na <strong>capacidade real do negócio</strong>. Não prometemos crescimento que não é sustentável. Não criamos pressão operacional que o cliente não consegue absorver.</p>
+      </div>
+      <div class="dif-item">
+        <h3 class="dif-titulo">Experiência em negócios de serviços e retalho</h3>
+        <p class="dif-texto">Conhecimento direto de trade marketing, merchandising, ponto de venda e branding de marcas globais. Sensibilidade para negócios físicos onde <strong>a experiência do cliente é o produto</strong>.</p>
+      </div>
+      <div class="dif-item">
+        <h3 class="dif-titulo">Inteligência artificial aplicada ao marketing</h3>
+        <p class="dif-texto">Utilizamos ferramentas de IA de forma pragmática e proporcional, para tornar a consultoria <strong>mais rápida, mais precisa e mais acessível</strong> — sem substituir o julgamento humano que cada negócio exige.</p>
+      </div>
+      <div class="dif-item">
+        <h3 class="dif-titulo">Rede de parceiros especializados</h3>
+        <p class="dif-texto">Acesso a competências em CRM, redes sociais, criação de conteúdo, SEO e publicidade digital — <strong>ativadas conforme o projeto</strong>, sem o custo fixo de uma agência de grande dimensão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <h2 class="cta-final-titulo">Pronto para ter um plano de marketing que funciona?</h2>
+  <p class="cta-final-sub">Se quiseres saber mais sobre o que a Segmento Marketing Advisor pode fazer pelo teu negócio, envia-nos um email.</p>
+  <a href="mailto:segmentomkt@outlook.pt?subject=Quero%20saber%20mais%20sobre%20a%20Segmento%20Marketing%20Advisor" class="cta-final-btn">✉ Enviar email</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="/mnt/user-data/uploads/IMG_3849.jpeg" alt="Segmento Marketing Advisor" style="height:28px;width:auto;filter:brightness(0) invert(1);opacity:0.5;"></div>
+  <div class="footer-copy">© 2025 Segmento Marketing Advisor. Todos o
